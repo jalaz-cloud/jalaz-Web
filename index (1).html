@@ -1,0 +1,1379 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Jalaz.Web — Jasa Pembuatan Website Premium</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #080a0f;
+      --bg2: #0d1018;
+      --surface: #111520;
+      --surface2: #161b28;
+      --accent: #c8f05e;
+      --accent2: #5ef0c8;
+      --muted: #3a4155;
+      --text: #e8eaf2;
+      --text-dim: #7a8099;
+      --border: rgba(255,255,255,0.07);
+      --font-display: 'Bebas Neue', sans-serif;
+      --font-serif: 'DM Serif Display', serif;
+      --font-body: 'Outfit', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ─── CURSOR ─── */
+    .cursor {
+      width: 12px; height: 12px;
+      background: var(--accent);
+      border-radius: 50%;
+      position: fixed; top: 0; left: 0;
+      pointer-events: none; z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: transform 0.1s, width 0.3s, height 0.3s, background 0.3s;
+    }
+    .cursor-ring {
+      width: 36px; height: 36px;
+      border: 1.5px solid var(--accent);
+      border-radius: 50%;
+      position: fixed; top: 0; left: 0;
+      pointer-events: none; z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: transform 0.18s ease, width 0.3s, height 0.3s;
+      opacity: 0.5;
+    }
+
+    /* ─── NOISE OVERLAY ─── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+      opacity: 0.022;
+      pointer-events: none; z-index: 9000;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.4rem 5%;
+      background: rgba(8,10,15,0.85);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+      transition: padding 0.3s;
+    }
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      letter-spacing: 0.08em;
+      color: var(--text);
+    }
+    .nav-logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      color: var(--text-dim);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-cta {
+      background: var(--accent);
+      color: var(--bg) !important;
+      padding: 0.6rem 1.5rem;
+      border-radius: 100px;
+      font-weight: 600 !important;
+      font-size: 0.82rem !important;
+    }
+    .nav-cta:hover { background: var(--accent2) !important; color: var(--bg) !important; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .hamburger span { width: 26px; height: 2px; background: var(--text); border-radius: 2px; transition: all 0.3s; }
+
+    /* ─── HERO ─── */
+    #hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 120px 5% 80px;
+      position: relative; overflow: hidden;
+    }
+    .hero-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(200,240,94,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(200,240,94,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, black 40%, transparent 100%);
+    }
+    .hero-glow {
+      position: absolute;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(200,240,94,0.12) 0%, transparent 70%);
+      top: -100px; right: -100px;
+      animation: float 8s ease-in-out infinite;
+    }
+    .hero-glow2 {
+      position: absolute;
+      width: 400px; height: 400px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(94,240,200,0.08) 0%, transparent 70%);
+      bottom: 0; left: 10%;
+      animation: float 10s ease-in-out infinite reverse;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-30px) scale(1.05); }
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 900px; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: rgba(200,240,94,0.1);
+      border: 1px solid rgba(200,240,94,0.3);
+      color: var(--accent);
+      padding: 0.4rem 1rem;
+      border-radius: 100px;
+      font-size: 0.78rem;
+      font-weight: 600; letter-spacing: 0.15em;
+      text-transform: uppercase; margin-bottom: 2rem;
+      animation: fadeUp 0.8s ease forwards;
+    }
+    .hero-badge::before {
+      content: '';
+      width: 6px; height: 6px;
+      background: var(--accent);
+      border-radius: 50%;
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(4rem, 10vw, 9rem);
+      line-height: 0.92;
+      letter-spacing: 0.02em;
+      margin-bottom: 0.4rem;
+      animation: fadeUp 0.8s ease 0.15s both;
+    }
+    .hero-title-italic {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(2.8rem, 6vw, 5.5rem);
+      color: var(--text-dim);
+      display: block;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.8s ease 0.3s both;
+    }
+    .hero-title .accent-word { color: var(--accent); }
+    .hero-desc {
+      font-size: 1.1rem;
+      color: var(--text-dim);
+      max-width: 520px;
+      line-height: 1.8;
+      margin-bottom: 2.5rem;
+      animation: fadeUp 0.8s ease 0.45s both;
+    }
+    .hero-actions {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      animation: fadeUp 0.8s ease 0.6s both;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--bg);
+      padding: 0.9rem 2.2rem;
+      border-radius: 100px;
+      font-weight: 600; font-size: 0.95rem;
+      text-decoration: none;
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      transition: all 0.25s; border: none; cursor: pointer;
+    }
+    .btn-primary:hover { background: var(--accent2); transform: translateY(-2px); box-shadow: 0 12px 35px rgba(200,240,94,0.25); }
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      padding: 0.9rem 2.2rem;
+      border-radius: 100px;
+      font-weight: 500; font-size: 0.95rem;
+      text-decoration: none;
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      transition: all 0.25s;
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { border-color: rgba(255,255,255,0.3); transform: translateY(-2px); }
+    .hero-stats {
+      display: flex; gap: 3rem; margin-top: 4rem;
+      padding-top: 2rem; border-top: 1px solid var(--border);
+      animation: fadeUp 0.8s ease 0.75s both;
+    }
+    .hero-stat-num {
+      font-family: var(--font-display);
+      font-size: 2.6rem;
+      color: var(--accent); letter-spacing: 0.05em;
+    }
+    .hero-stat-label { font-size: 0.82rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.1em; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─── MARQUEE ─── */
+    .marquee-wrap {
+      overflow: hidden; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      padding: 1rem 0; background: var(--bg2);
+    }
+    .marquee-track {
+      display: flex; gap: 3rem; width: max-content;
+      animation: marquee 20s linear infinite;
+    }
+    .marquee-item {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      letter-spacing: 0.15em;
+      color: var(--text-dim);
+      white-space: nowrap;
+      display: flex; align-items: center; gap: 1.5rem;
+    }
+    .marquee-dot { width: 5px; height: 5px; background: var(--accent); border-radius: 50%; flex-shrink: 0; }
+    @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+    /* ─── SECTIONS ─── */
+    section { padding: 100px 5%; }
+    .section-tag {
+      display: inline-block;
+      font-size: 0.75rem; font-weight: 600;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      line-height: 0.95; letter-spacing: 0.03em;
+      margin-bottom: 1.2rem;
+    }
+    .section-title em { font-family: var(--font-serif); font-style: italic; color: var(--text-dim); }
+    .section-desc { color: var(--text-dim); max-width: 500px; line-height: 1.8; }
+
+    /* ─── SERVICES ─── */
+    #services { background: var(--bg2); }
+    .services-header {
+      display: flex; justify-content: space-between;
+      align-items: flex-end; flex-wrap: wrap; gap: 2rem;
+      margin-bottom: 4rem;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5px; background: var(--border);
+      border: 1px solid var(--border); border-radius: 20px; overflow: hidden;
+    }
+    .service-card {
+      background: var(--surface);
+      padding: 2.5rem;
+      transition: background 0.3s;
+      cursor: default;
+      position: relative; overflow: hidden;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(200,240,94,0.04) 0%, transparent 60%);
+      opacity: 0; transition: opacity 0.3s;
+    }
+    .service-card:hover::before { opacity: 1; }
+    .service-card:hover { background: var(--surface2); }
+    .service-icon {
+      width: 50px; height: 50px;
+      background: rgba(200,240,94,0.1);
+      border: 1px solid rgba(200,240,94,0.2);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; margin-bottom: 1.5rem;
+    }
+    .service-num {
+      font-family: var(--font-display);
+      font-size: 4rem; color: var(--muted);
+      position: absolute; top: 1.5rem; right: 1.5rem;
+      letter-spacing: 0.05em; line-height: 1;
+      transition: color 0.3s;
+    }
+    .service-card:hover .service-num { color: rgba(200,240,94,0.15); }
+    .service-title {
+      font-family: var(--font-display);
+      font-size: 1.5rem; letter-spacing: 0.05em;
+      margin-bottom: 0.8rem;
+    }
+    .service-desc { color: var(--text-dim); font-size: 0.9rem; line-height: 1.7; margin-bottom: 1.5rem; }
+    .service-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .tag {
+      font-size: 0.72rem; font-weight: 500;
+      padding: 0.25rem 0.7rem;
+      background: var(--muted); color: var(--text-dim);
+      border-radius: 100px; letter-spacing: 0.05em;
+    }
+
+    /* ─── PROCESS ─── */
+    #process { background: var(--bg); }
+    .process-wrap { display: flex; flex-direction: column; gap: 0; margin-top: 4rem; }
+    .process-step {
+      display: grid; grid-template-columns: 60px 1fr;
+      gap: 2rem; padding: 2rem 0;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+    }
+    .process-step:last-child { border-bottom: none; }
+    .step-num {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      color: var(--accent);
+      padding-top: 0.2rem;
+    }
+    .step-body { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start; }
+    .step-title {
+      font-family: var(--font-display);
+      font-size: 2rem; letter-spacing: 0.05em;
+      margin-bottom: 0.4rem;
+    }
+    .step-duration {
+      display: inline-block;
+      font-size: 0.75rem; font-weight: 500;
+      color: var(--accent2);
+      background: rgba(94,240,200,0.1);
+      border: 1px solid rgba(94,240,200,0.2);
+      padding: 0.2rem 0.7rem; border-radius: 100px;
+      letter-spacing: 0.1em; margin-bottom: 0.8rem;
+    }
+    .step-desc { color: var(--text-dim); font-size: 0.9rem; line-height: 1.7; }
+
+    /* ─── PORTFOLIO ─── */
+    #portfolio { background: var(--bg2); }
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: auto;
+      gap: 1rem; margin-top: 3rem;
+    }
+    .portfolio-card {
+      border-radius: 16px; overflow: hidden;
+      position: relative; cursor: pointer;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      aspect-ratio: 4/3;
+      transition: transform 0.3s;
+    }
+    .portfolio-card:hover { transform: scale(0.98); }
+    .portfolio-card.big { grid-column: span 2; aspect-ratio: 16/9; }
+    .portfolio-card-bg {
+      position: absolute; inset: 0;
+      transition: transform 0.5s;
+    }
+    .portfolio-card:hover .portfolio-card-bg { transform: scale(1.05); }
+    .pc-1 { background: linear-gradient(135deg, #1a1f35 0%, #0d3b2e 100%); }
+    .pc-2 { background: linear-gradient(135deg, #2a1535 0%, #1a0a20 100%); }
+    .pc-3 { background: linear-gradient(135deg, #1a2535 0%, #0a1525 100%); }
+    .pc-4 { background: linear-gradient(135deg, #352015 0%, #251005 100%); }
+    .pc-mock {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .mock-browser {
+      width: 80%; background: rgba(255,255,255,0.06);
+      border-radius: 8px; border: 1px solid rgba(255,255,255,0.1);
+      overflow: hidden;
+    }
+    .mock-bar {
+      background: rgba(255,255,255,0.08);
+      height: 22px; display: flex; align-items: center;
+      gap: 5px; padding: 0 10px;
+    }
+    .mock-dot { width: 6px; height: 6px; border-radius: 50%; }
+    .mock-body { padding: 10px; }
+    .mock-line {
+      height: 6px; border-radius: 3px;
+      background: rgba(255,255,255,0.12);
+      margin-bottom: 6px;
+    }
+    .portfolio-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(8,10,15,0.9) 0%, transparent 60%);
+      padding: 1.5rem; display: flex; flex-direction: column;
+      justify-content: flex-end; opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .portfolio-card:hover .portfolio-overlay { opacity: 1; }
+    .portfolio-tag {
+      font-size: 0.72rem; font-weight: 600;
+      color: var(--accent); letter-spacing: 0.15em;
+      text-transform: uppercase; margin-bottom: 0.3rem;
+    }
+    .portfolio-name {
+      font-family: var(--font-display);
+      font-size: 1.3rem; letter-spacing: 0.05em;
+    }
+
+    /* ─── PRICING ─── */
+    #pricing { background: var(--bg); }
+    .pricing-header { text-align: center; margin-bottom: 4rem; }
+    .pricing-header .section-desc { margin: 0 auto; text-align: center; }
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem; max-width: 1100px; margin: 0 auto;
+    }
+    .price-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px; padding: 2.5rem;
+      position: relative; overflow: hidden;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+    .price-card:hover { transform: translateY(-6px); }
+    .price-card.featured {
+      border-color: rgba(200,240,94,0.4);
+      background: linear-gradient(160deg, #131b0e 0%, #0d1018 100%);
+    }
+    .price-card.featured::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    }
+    .featured-badge {
+      position: absolute; top: 1.5rem; right: 1.5rem;
+      background: var(--accent); color: var(--bg);
+      font-size: 0.7rem; font-weight: 700;
+      padding: 0.25rem 0.75rem; border-radius: 100px;
+      letter-spacing: 0.1em; text-transform: uppercase;
+    }
+    .price-tier {
+      font-size: 0.78rem; font-weight: 600;
+      color: var(--text-dim); letter-spacing: 0.2em;
+      text-transform: uppercase; margin-bottom: 1rem;
+    }
+    .price-amount {
+      font-family: var(--font-display);
+      font-size: 3.5rem; letter-spacing: 0.03em;
+      line-height: 1; margin-bottom: 0.3rem;
+    }
+    .price-amount span { font-size: 1.2rem; color: var(--text-dim); }
+    .price-note { font-size: 0.82rem; color: var(--text-dim); margin-bottom: 2rem; }
+    .price-divider { height: 1px; background: var(--border); margin: 1.5rem 0; }
+    .price-features { list-style: none; display: flex; flex-direction: column; gap: 0.8rem; margin-bottom: 2rem; }
+    .price-features li {
+      display: flex; align-items: center; gap: 0.7rem;
+      font-size: 0.9rem; color: var(--text-dim);
+    }
+    .feat-check {
+      width: 18px; height: 18px; flex-shrink: 0;
+      background: rgba(200,240,94,0.15);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.65rem; color: var(--accent);
+    }
+    .price-card.featured .feat-check { background: rgba(200,240,94,0.25); }
+
+    /* ─── TESTIMONIALS ─── */
+    #testimonials { background: var(--bg2); }
+    .testimonials-header { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 2rem; margin-bottom: 3rem; }
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    .testi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px; padding: 2rem;
+      transition: border-color 0.3s;
+    }
+    .testi-card:hover { border-color: rgba(200,240,94,0.2); }
+    .testi-stars { color: var(--accent); font-size: 1rem; margin-bottom: 1rem; letter-spacing: 3px; }
+    .testi-quote { font-size: 0.95rem; color: var(--text-dim); line-height: 1.75; margin-bottom: 1.5rem; font-style: italic; }
+    .testi-author { display: flex; align-items: center; gap: 0.8rem; }
+    .testi-avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display); font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .av1 { background: linear-gradient(135deg, #c8f05e, #5ef0c8); color: var(--bg); }
+    .av2 { background: linear-gradient(135deg, #5ef0c8, #5e8af0); color: var(--bg); }
+    .av3 { background: linear-gradient(135deg, #f05e8a, #c8f05e); color: var(--bg); }
+    .testi-name { font-weight: 600; font-size: 0.9rem; }
+    .testi-role { font-size: 0.78rem; color: var(--text-dim); }
+
+    /* ─── FAQ ─── */
+    #faq { background: var(--bg); }
+    .faq-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+    .faq-list { display: flex; flex-direction: column; gap: 0; margin-top: 1rem; }
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+      cursor: pointer; overflow: hidden;
+    }
+    .faq-q {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.3rem 0; font-weight: 500; font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+    .faq-item:hover .faq-q { color: var(--accent); }
+    .faq-icon {
+      width: 22px; height: 22px; flex-shrink: 0;
+      border-radius: 50%; border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.8rem; transition: all 0.3s;
+    }
+    .faq-item.open .faq-icon { background: var(--accent); color: var(--bg); transform: rotate(45deg); border-color: var(--accent); }
+    .faq-a {
+      font-size: 0.88rem; color: var(--text-dim); line-height: 1.75;
+      max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding 0.3s;
+    }
+    .faq-item.open .faq-a { max-height: 200px; padding-bottom: 1.2rem; }
+
+    /* ─── CONTACT ─── */
+    #contact { background: var(--bg2); }
+    .contact-wrap {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 5rem; align-items: start; max-width: 1100px; margin: 0 auto;
+    }
+    .contact-info { padding-top: 1rem; }
+    .contact-items { display: flex; flex-direction: column; gap: 1.5rem; margin-top: 2rem; }
+    .contact-item { display: flex; align-items: center; gap: 1rem; }
+    .contact-icon {
+      width: 44px; height: 44px; flex-shrink: 0;
+      background: rgba(200,240,94,0.08); border: 1px solid rgba(200,240,94,0.2);
+      border-radius: 12px; display: flex; align-items: center;
+      justify-content: center; font-size: 1.1rem;
+    }
+    .contact-label { font-size: 0.75rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.1em; }
+    .contact-val { font-weight: 500; font-size: 0.95rem; }
+    .contact-form { background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 2.5rem; }
+    .form-group { margin-bottom: 1.2rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group label {
+      display: block; font-size: 0.78rem; font-weight: 500;
+      color: var(--text-dim); text-transform: uppercase;
+      letter-spacing: 0.12em; margin-bottom: 0.5rem;
+    }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      padding: 0.85rem 1rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+      resize: none;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      border-color: rgba(200,240,94,0.5);
+      box-shadow: 0 0 0 3px rgba(200,240,94,0.07);
+    }
+    .form-group select option { background: var(--bg); }
+    .form-group textarea { height: 100px; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--bg); border-top: 1px solid var(--border);
+      padding: 4rem 5% 2rem;
+    }
+    .footer-top {
+      display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 3rem; margin-bottom: 3rem;
+    }
+    .footer-brand { }
+    .footer-logo {
+      font-family: var(--font-display);
+      font-size: 2.2rem; letter-spacing: 0.08em;
+      color: var(--text); margin-bottom: 0.8rem;
+    }
+    .footer-logo span { color: var(--accent); }
+    .footer-tagline { color: var(--text-dim); font-size: 0.88rem; line-height: 1.6; max-width: 250px; }
+    .footer-col-title {
+      font-size: 0.75rem; font-weight: 600;
+      color: var(--text-dim); text-transform: uppercase;
+      letter-spacing: 0.18em; margin-bottom: 1.2rem;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+    .footer-col a {
+      color: var(--text-dim); text-decoration: none;
+      font-size: 0.88rem; transition: color 0.2s;
+    }
+    .footer-col a:hover { color: var(--accent); }
+    .footer-bottom {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 2rem; border-top: 1px solid var(--border);
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-copy { font-size: 0.82rem; color: var(--text-dim); }
+    .footer-socials { display: flex; gap: 0.8rem; }
+    .social-btn {
+      width: 36px; height: 36px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 8px; display: flex; align-items: center;
+      justify-content: center; font-size: 0.9rem;
+      text-decoration: none; color: var(--text-dim);
+      transition: all 0.2s;
+    }
+    .social-btn:hover { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+
+    /* ─── SCROLL REVEAL ─── */
+    .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .hero-stats { gap: 2rem; }
+      .portfolio-grid { grid-template-columns: 1fr 1fr; }
+      .portfolio-card.big { grid-column: span 2; }
+      .faq-wrap { grid-template-columns: 1fr; gap: 2rem; }
+      .contact-wrap { grid-template-columns: 1fr; gap: 2rem; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      .step-body { grid-template-columns: 1fr; gap: 0.5rem; }
+    }
+    @media (max-width: 600px) {
+      .portfolio-grid { grid-template-columns: 1fr; }
+      .portfolio-card.big { grid-column: span 1; }
+      .footer-top { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .hero-stats { flex-wrap: wrap; gap: 1.5rem; }
+      .process-step { grid-template-columns: 40px 1fr; gap: 1rem; }
+    }
+
+    /* ─── MOBILE NAV ─── */
+    .mobile-nav {
+      position: fixed; inset: 0; z-index: 999;
+      background: rgba(8,10,15,0.98);
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column; gap: 2rem;
+      transform: translateX(100%); transition: transform 0.4s ease;
+    }
+    .mobile-nav.open { transform: translateX(0); }
+    .mobile-nav a {
+      font-family: var(--font-display);
+      font-size: 3rem; letter-spacing: 0.05em;
+      color: var(--text); text-decoration: none;
+      transition: color 0.2s;
+    }
+    .mobile-nav a:hover { color: var(--accent); }
+    .mobile-close {
+      position: absolute; top: 1.5rem; right: 5%;
+      background: none; border: none; color: var(--text);
+      font-size: 1.8rem; cursor: pointer;
+    }
+
+    /* toast */
+    .toast {
+      position: fixed; bottom: 2rem; right: 2rem; z-index: 9999;
+      background: var(--accent); color: var(--bg);
+      padding: 1rem 1.5rem; border-radius: 12px;
+      font-weight: 600; font-size: 0.9rem;
+      transform: translateY(100px); opacity: 0;
+      transition: all 0.4s;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+  </style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <button class="mobile-close" id="mobileClose">✕</button>
+  <a href="#services" onclick="closeMobile()">Layanan</a>
+  <a href="#process" onclick="closeMobile()">Proses</a>
+  <a href="#portfolio" onclick="closeMobile()">Portofolio</a>
+  <a href="#pricing" onclick="closeMobile()">Harga</a>
+  <a href="#contact" onclick="closeMobile()">Kontak</a>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">✓ Pesan terkirim! Kami akan hubungi Anda segera.</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Jalaz<span>Webcraft</span></div>
+  <ul class="nav-links">
+    <li><a href="#services">Layanan</a></li>
+    <li><a href="#process">Proses</a></li>
+    <li><a href="#portfolio">Portofolio</a></li>
+    <li><a href="#pricing">Harga</a></li>
+    <li><a href="#contact" class="nav-cta">Mulai Proyek</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🟢 Tersedia untuk proyek baru</div>
+    <h1 class="hero-title">
+      WEBSITE<br>
+      <span class="accent-word">YANG</span><br>
+      MENJUAL
+    </h1>
+    <span class="hero-title-italic">untuk bisnis Anda</span>
+    <p class="hero-desc">
+      Kami merancang dan membangun website premium yang mengkonversi pengunjung menjadi pelanggan. Dari landing page hingga platform e-commerce — hasil kerja kami berbicara sendiri.
+    </p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Mulai Proyek Sekarang →</a>
+      <a href="#portfolio" class="btn-outline">Lihat Portofolio</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-num">120+</div>
+        <div class="hero-stat-label">Proyek Selesai</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">98%</div>
+        <div class="hero-stat-label">Klien Puas</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">5⭐</div>
+        <div class="hero-stat-label">Rating Rata-rata</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">3x</div>
+        <div class="hero-stat-label">Lebih Cepat</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track" id="marqueeTrack">
+    <div class="marquee-item">LANDING PAGE <span class="marquee-dot"></span></div>
+    <div class="marquee-item">E-COMMERCE <span class="marquee-dot"></span></div>
+    <div class="marquee-item">COMPANY PROFILE <span class="marquee-dot"></span></div>
+    <div class="marquee-item">APLIKASI WEB <span class="marquee-dot"></span></div>
+    <div class="marquee-item">DASHBOARD ADMIN <span class="marquee-dot"></span></div>
+    <div class="marquee-item">TOKO ONLINE <span class="marquee-dot"></span></div>
+    <div class="marquee-item">BOOKING SYSTEM <span class="marquee-dot"></span></div>
+    <div class="marquee-item">BLOG & PORTAL <span class="marquee-dot"></span></div>
+    <div class="marquee-item">LANDING PAGE <span class="marquee-dot"></span></div>
+    <div class="marquee-item">E-COMMERCE <span class="marquee-dot"></span></div>
+    <div class="marquee-item">COMPANY PROFILE <span class="marquee-dot"></span></div>
+    <div class="marquee-item">APLIKASI WEB <span class="marquee-dot"></span></div>
+    <div class="marquee-item">DASHBOARD ADMIN <span class="marquee-dot"></span></div>
+    <div class="marquee-item">TOKO ONLINE <span class="marquee-dot"></span></div>
+    <div class="marquee-item">BOOKING SYSTEM <span class="marquee-dot"></span></div>
+    <div class="marquee-item">BLOG & PORTAL <span class="marquee-dot"></span></div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-header reveal">
+    <div>
+      <div class="section-tag">— Layanan Kami</div>
+      <h2 class="section-title">APA YANG KAMI<br><em>kerjakan</em></h2>
+    </div>
+    <p class="section-desc">Solusi web lengkap dari konsep hingga live — dengan teknologi terkini dan desain yang berkesan.</p>
+  </div>
+  <div class="services-grid reveal">
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <div class="service-icon">🎯</div>
+      <div class="service-title">LANDING PAGE</div>
+      <p class="service-desc">Halaman konversi tinggi yang dirancang untuk mengubah pengunjung menjadi lead dan pelanggan nyata.</p>
+      <div class="service-tags">
+        <span class="tag">Desain UI/UX</span>
+        <span class="tag">CRO</span>
+        <span class="tag">SEO</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">02</div>
+      <div class="service-icon">🛒</div>
+      <div class="service-title">TOKO ONLINE</div>
+      <p class="service-desc">E-commerce lengkap dengan manajemen produk, keranjang belanja, dan integrasi pembayaran lokal.</p>
+      <div class="service-tags">
+        <span class="tag">Midtrans</span>
+        <span class="tag">Payment Gateway</span>
+        <span class="tag">Inventory</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">03</div>
+      <div class="service-icon">🏢</div>
+      <div class="service-title">COMPANY PROFILE</div>
+      <p class="service-desc">Website perusahaan profesional yang membangun kepercayaan dan menonjolkan identitas brand Anda.</p>
+      <div class="service-tags">
+        <span class="tag">Branding</span>
+        <span class="tag">Multi-page</span>
+        <span class="tag">CMS</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">04</div>
+      <div class="service-icon">⚡</div>
+      <div class="service-title">APLIKASI WEB</div>
+      <p class="service-desc">Platform dan sistem kustom — dari booking, manajemen konten, hingga SaaS internal perusahaan.</p>
+      <div class="service-tags">
+        <span class="tag">React/Next.js</span>
+        <span class="tag">API</span>
+        <span class="tag">Database</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">05</div>
+      <div class="service-icon">📊</div>
+      <div class="service-title">DASHBOARD ADMIN</div>
+      <p class="service-desc">Panel administrasi yang intuitif untuk mengelola data, pengguna, laporan, dan operasional bisnis.</p>
+      <div class="service-tags">
+        <span class="tag">Analytics</span>
+        <span class="tag">Real-time</span>
+        <span class="tag">Roles</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">06</div>
+      <div class="service-icon">🔧</div>
+      <div class="service-title">MAINTENANCE & SEO</div>
+      <p class="service-desc">Pemeliharaan rutin, update konten, optimasi SEO, dan dukungan teknis jangka panjang.</p>
+      <div class="service-tags">
+        <span class="tag">Monthly Care</span>
+        <span class="tag">Google SEO</span>
+        <span class="tag">Security</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="reveal" style="max-width:600px">
+    <div class="section-tag">— Cara Kerja</div>
+    <h2 class="section-title">PROSES YANG<br><em>transparan</em></h2>
+    <p class="section-desc">Dari konsultasi pertama hingga website live — setiap langkah jelas dan terstruktur.</p>
+  </div>
+  <div class="process-wrap">
+    <div class="process-step reveal">
+      <div class="step-num">01</div>
+      <div class="step-body">
+        <div>
+          <span class="step-duration">Hari 1–2</span>
+          <div class="step-title">KONSULTASI</div>
+        </div>
+        <p class="step-desc">Kami memahami bisnis Anda, tujuan website, target audiens, dan preferensi desain melalui sesi diskusi mendalam.</p>
+      </div>
+    </div>
+    <div class="process-step reveal">
+      <div class="step-num">02</div>
+      <div class="step-body">
+        <div>
+          <span class="step-duration">Hari 3–5</span>
+          <div class="step-title">DESAIN UI</div>
+        </div>
+        <p class="step-desc">Tim designer kami membuat mockup tampilan lengkap di Figma. Anda bisa review dan minta revisi sebelum coding dimulai.</p>
+      </div>
+    </div>
+    <div class="process-step reveal">
+      <div class="step-num">03</div>
+      <div class="step-body">
+        <div>
+          <span class="step-duration">Hari 6–20</span>
+          <div class="step-title">DEVELOPMENT</div>
+        </div>
+        <p class="step-desc">Developer senior mengeksekusi desain menjadi website yang cepat, responsif, dan fungsional penuh dengan teknologi modern.</p>
+      </div>
+    </div>
+    <div class="process-step reveal">
+      <div class="step-num">04</div>
+      <div class="step-body">
+        <div>
+          <span class="step-duration">Hari 21–24</span>
+          <div class="step-title">TESTING & REVISI</div>
+        </div>
+        <p class="step-desc">QA menyeluruh di berbagai perangkat dan browser. Anda punya 3x kesempatan revisi tanpa biaya tambahan.</p>
+      </div>
+    </div>
+    <div class="process-step reveal">
+      <div class="step-num">05</div>
+      <div class="step-body">
+        <div>
+          <span class="step-duration">Hari 25</span>
+          <div class="step-title">LAUNCH 🚀</div>
+        </div>
+        <p class="step-desc">Website Anda live! Kami handle deployment, setup domain & SSL, dan memberikan training penggunaan CMS jika ada.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="reveal" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:2rem;margin-bottom:3rem">
+    <div>
+      <div class="section-tag">— Portofolio</div>
+      <h2 class="section-title">KARYA TERBAIK<br><em>kami</em></h2>
+    </div>
+    <a href="#contact" class="btn-outline">Lihat Semua →</a>
+  </div>
+  <div class="portfolio-grid reveal">
+    <div class="portfolio-card big">
+      <div class="portfolio-card-bg pc-1">
+        <div class="pc-mock">
+          <div class="mock-browser">
+            <div class="mock-bar">
+              <div class="mock-dot" style="background:#ff5f57"></div>
+              <div class="mock-dot" style="background:#febc2e"></div>
+              <div class="mock-dot" style="background:#28c840"></div>
+            </div>
+            <div class="mock-body">
+              <div class="mock-line" style="width:60%;background:rgba(200,240,94,0.3)"></div>
+              <div class="mock-line" style="width:90%"></div>
+              <div class="mock-line" style="width:75%"></div>
+              <div class="mock-line" style="width:45%;margin-top:12px;background:rgba(200,240,94,0.2);height:28px;border-radius:14px"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="portfolio-overlay">
+        <div class="portfolio-tag">E-Commerce</div>
+        <div class="portfolio-name">LUXE FASHION STORE</div>
+      </div>
+    </div>
+    <div class="portfolio-card">
+      <div class="portfolio-card-bg pc-2">
+        <div class="pc-mock">
+          <div class="mock-browser" style="width:75%">
+            <div class="mock-bar">
+              <div class="mock-dot" style="background:#ff5f57"></div>
+              <div class="mock-dot" style="background:#febc2e"></div>
+            </div>
+            <div class="mock-body">
+              <div class="mock-line" style="width:80%;background:rgba(94,240,200,0.3)"></div>
+              <div class="mock-line" style="width:60%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="portfolio-overlay">
+        <div class="portfolio-tag">SaaS Dashboard</div>
+        <div class="portfolio-name">ANALYTICS PRO</div>
+      </div>
+    </div>
+    <div class="portfolio-card">
+      <div class="portfolio-card-bg pc-3">
+        <div class="pc-mock">
+          <div class="mock-browser" style="width:75%">
+            <div class="mock-bar">
+              <div class="mock-dot" style="background:#ff5f57"></div>
+            </div>
+            <div class="mock-body">
+              <div class="mock-line" style="width:50%;background:rgba(94,138,240,0.4)"></div>
+              <div class="mock-line" style="width:90%"></div>
+              <div class="mock-line" style="width:70%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="portfolio-overlay">
+        <div class="portfolio-tag">Company Profile</div>
+        <div class="portfolio-name">ARCHI STUDIO</div>
+      </div>
+    </div>
+    <div class="portfolio-card">
+      <div class="portfolio-card-bg pc-4">
+        <div class="pc-mock">
+          <div class="mock-browser" style="width:75%">
+            <div class="mock-bar">
+              <div class="mock-dot" style="background:#ff5f57"></div>
+              <div class="mock-dot" style="background:#febc2e"></div>
+            </div>
+            <div class="mock-body">
+              <div class="mock-line" style="width:70%;background:rgba(240,190,94,0.4)"></div>
+              <div class="mock-line" style="width:100%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="portfolio-overlay">
+        <div class="portfolio-tag">Booking System</div>
+        <div class="portfolio-name">RESTO RESERVE</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="pricing-header reveal">
+    <div class="section-tag">— Paket Harga</div>
+    <h2 class="section-title">INVESTASI YANG<br><em>worth it</em></h2>
+    <p class="section-desc" style="margin-top:1rem">Harga transparan tanpa biaya tersembunyi. Pilih paket yang sesuai kebutuhan bisnis Anda.</p>
+  </div>
+  <div class="pricing-grid reveal">
+    <!-- STARTER -->
+    <div class="price-card">
+      <div class="price-tier">Starter</div>
+      <div class="price-amount"><span>Rp</span> 2,5 Jt</div>
+      <div class="price-note">Cocok untuk bisnis yang baru mulai</div>
+      <div class="price-divider"></div>
+      <ul class="price-features">
+        <li><span class="feat-check">✓</span> Landing page 1 halaman</li>
+        <li><span class="feat-check">✓</span> Desain responsif (mobile-ready)</li>
+        <li><span class="feat-check">✓</span> Form kontak / WhatsApp button</li>
+        <li><span class="feat-check">✓</span> Setup domain & hosting (1 tahun)</li>
+        <li><span class="feat-check">✓</span> SSL Certificate</li>
+        <li><span class="feat-check">✓</span> 2x revisi desain</li>
+        <li><span class="feat-check">✓</span> Garansi maintenance 1 bulan</li>
+      </ul>
+      <a href="#contact" class="btn-outline" style="width:100%;text-align:center;justify-content:center">Pilih Starter</a>
+    </div>
+    <!-- PRO (FEATURED) -->
+    <div class="price-card featured">
+      <div class="featured-badge">TERPOPULER</div>
+      <div class="price-tier">Professional</div>
+      <div class="price-amount"><span>Rp</span> 7 Jt</div>
+      <div class="price-note">Untuk bisnis yang ingin tumbuh serius</div>
+      <div class="price-divider"></div>
+      <ul class="price-features">
+        <li><span class="feat-check">✓</span> Website multi-halaman (hingga 10)</li>
+        <li><span class="feat-check">✓</span> Custom desain UI/UX premium</li>
+        <li><span class="feat-check">✓</span> CMS — kelola konten sendiri</li>
+        <li><span class="feat-check">✓</span> Integrasi media sosial</li>
+        <li><span class="feat-check">✓</span> SEO on-page dasar</li>
+        <li><span class="feat-check">✓</span> Google Analytics setup</li>
+        <li><span class="feat-check">✓</span> 3x revisi desain</li>
+        <li><span class="feat-check">✓</span> Garansi maintenance 3 bulan</li>
+      </ul>
+      <a href="#contact" class="btn-primary" style="width:100%;text-align:center;justify-content:center">Pilih Professional</a>
+    </div>
+    <!-- ENTERPRISE -->
+    <div class="price-card">
+      <div class="price-tier">Enterprise</div>
+      <div class="price-amount"><span>Rp</span> 20 Jt+</div>
+      <div class="price-note">Solusi penuh untuk perusahaan besar</div>
+      <div class="price-divider"></div>
+      <ul class="price-features">
+        <li><span class="feat-check">✓</span> E-commerce / Aplikasi web kustom</li>
+        <li><span class="feat-check">✓</span> Integrasi API & payment gateway</li>
+        <li><span class="feat-check">✓</span> Dashboard & panel admin</li>
+        <li><span class="feat-check">✓</span> Database & backend kustom</li>
+        <li><span class="feat-check">✓</span> User authentication & roles</li>
+        <li><span class="feat-check">✓</span> Unlimited revisi</li>
+        <li><span class="feat-check">✓</span> Priority support 6 bulan</li>
+        <li><span class="feat-check">✓</span> SLA & dedicated developer</li>
+      </ul>
+      <a href="#contact" class="btn-outline" style="width:100%;text-align:center;justify-content:center">Konsultasi Gratis</a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="testimonials-header reveal">
+    <div>
+      <div class="section-tag">— Testimoni</div>
+      <h2 class="section-title">KATA MEREKA<br><em>tentang kami</em></h2>
+    </div>
+    <p class="section-desc">Kepercayaan klien adalah aset terbesar kami.</p>
+  </div>
+  <div class="testimonials-grid reveal">
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-quote">"Website toko online saya jadi jauh lebih profesional. Orderan meningkat 3x lipat dalam 2 bulan pertama setelah live. Tim WEBCRAFT benar-benar paham bisnis saya."</p>
+      <div class="testi-author">
+        <div class="testi-avatar av1">A</div>
+        <div>
+          <div class="testi-name">Ayu Permata</div>
+          <div class="testi-role">Owner, Luxe Skincare Bandung</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-quote">"Proses kerjanya sangat rapi dan komunikatif. Saya dikasih update progress setiap hari. Hasilnya melebihi ekspektasi — desainnya benar-benar premium."</p>
+      <div class="testi-author">
+        <div class="testi-avatar av2">R</div>
+        <div>
+          <div class="testi-name">Rizky Mahendra</div>
+          <div class="testi-role">CEO, Mahendra Konsultan</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-quote">"Sudah 2 proyek bersama JalazWebcraft dan selalu puas. Responsive, deadline on-time, dan hasil coding-nya bersih. Highly recommended buat yang cari jasa web serius!"</p>
+      <div class="testi-author">
+        <div class="testi-avatar av3">S</div>
+        <div>
+          <div class="testi-name">Sinta Dewi</div>
+          <div class="testi-role">Founder, Kopi Archipelago</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="faq-wrap">
+    <div class="reveal">
+      <div class="section-tag">— FAQ</div>
+      <h2 class="section-title">PERTANYAAN<br><em>yang sering ditanya</em></h2>
+      <p class="section-desc" style="margin-top:1rem">Punya pertanyaan lain? Langsung hubungi kami via WhatsApp.</p>
+      <a href="https://wa.me/6281957233463" target="_blank" class="btn-primary" style="margin-top:2rem;display:inline-flex">Chat WhatsApp →</a>
+    </div>
+    <div class="faq-list reveal">
+      <div class="faq-item open">
+        <div class="faq-q">Berapa lama proses pembuatan website? <span class="faq-icon">+</span></div>
+        <div class="faq-a">Tergantung paket yang dipilih. Landing page: 3–7 hari kerja. Website multi-halaman: 14–21 hari. Aplikasi web/e-commerce: 30–60 hari. Estimasi ini sudah termasuk revisi.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Apakah saya bisa minta revisi? <span class="faq-icon">+</span></div>
+        <div class="faq-a">Tentu! Setiap paket sudah termasuk revisi. Starter: 2x, Professional: 3x, Enterprise: unlimited. Revisi di luar jatah dikenakan biaya Rp 150rb per sesi.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Teknologi apa yang digunakan? <span class="faq-icon">+</span></div>
+        <div class="faq-a">Kami menggunakan teknologi modern: React/Next.js, Tailwind CSS, Node.js, WordPress (jika diperlukan CMS), dan berbagai database (MySQL, PostgreSQL, MongoDB).</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Bagaimana sistem pembayarannya? <span class="faq-icon">+</span></div>
+        <div class="faq-a">50% DP di awal sebagai tanda jadi, 50% pelunasan setelah website siap sebelum diserahkan ke klien. Bisa transfer bank, QRIS, atau e-wallet.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Apakah ada garansi setelah website live? <span class="faq-icon">+</span></div>
+        <div class="faq-a">Ya! Kami memberikan garansi maintenance 1–6 bulan tergantung paket. Selama masa garansi, bug atau error akan kami perbaiki tanpa biaya tambahan.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Apakah website bisa saya kelola sendiri? <span class="faq-icon">+</span></div>
+        <div class="faq-a">Ya, paket Professional ke atas sudah termasuk CMS (Content Management System) yang mudah digunakan. Kami juga menyediakan training penggunaan.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-wrap">
+    <div class="contact-info reveal">
+      <div class="section-tag">— Hubungi Kami</div>
+      <h2 class="section-title">MULAI PROYEK<br><em>impian Anda</em></h2>
+      <p class="section-desc" style="margin-top:1rem">Ceritakan kebutuhan Anda dan kami akan berikan konsultasi GRATIS serta estimasi biaya dalam 24 jam.</p>
+      <div class="contact-items">
+        <div class="contact-item">
+          <div class="contact-icon">📱</div>
+          <div>
+            <div class="contact-label">WhatsApp</div>
+            <div class="contact-val">+62 819-5723-3463</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">✉️</div>
+          <div>
+            <div class="contact-label">Email</div>
+            <div class="contact-val">hello@jalazahmadkhoidir25@gmail.com</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div class="contact-label">Lokasi</div>
+            <div class="contact-val">Jakarta, Indonesia (Remote OK)</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">⏰</div>
+          <div>
+            <div class="contact-label">Jam Kerja</div>
+            <div class="contact-val">Senin–Jumat, 09.00–18.00 WIB</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form reveal">
+      <h3 style="font-family:var(--font-display);font-size:1.6rem;letter-spacing:0.05em;margin-bottom:0.3rem">KIRIM PESAN</h3>
+      <p style="color:var(--text-dim);font-size:0.85rem;margin-bottom:1.5rem">Respon dalam 24 jam kerja</p>
+      <form id="contactForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nama Lengkap *</label>
+            <input type="text" placeholder="John Doe" required>
+          </div>
+          <div class="form-group">
+            <label>No. WhatsApp *</label>
+            <input type="tel" placeholder="08xx-xxxx-xxxx" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" placeholder="email@bisnis.com">
+        </div>
+        <div class="form-group">
+          <label>Jenis Layanan *</label>
+          <select required>
+            <option value="">— Pilih layanan —</option>
+            <option>Landing Page</option>
+            <option>Toko Online / E-Commerce</option>
+            <option>Company Profile</option>
+            <option>Aplikasi Web Kustom</option>
+            <option>Dashboard Admin</option>
+            <option>Lainnya</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Budget Estimasi</label>
+          <select>
+            <option value="">— Pilih range budget —</option>
+            <option>Di bawah Rp 3 Juta</option>
+            <option>Rp 3–7 Juta</option>
+            <option>Rp 7–15 Juta</option>
+            <option>Rp 15–30 Juta</option>
+            <option>Di atas Rp 30 Juta</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Ceritakan Kebutuhan Anda *</label>
+          <textarea placeholder="Deskripsikan website yang Anda inginkan, referensi desain, fitur utama, timeline, dll..." required></textarea>
+        </div>
+        <button type="submit" class="btn-primary" style="width:100%;justify-content:center;font-size:1rem;padding:1rem">
+          Kirim & Konsultasi Gratis →
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-logo">Jalaz<span>Webcraft</span></div>
+      <p class="footer-tagline">Studio desain dan pengembangan web premium untuk bisnis Indonesia yang ingin tampil beda.</p>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Layanan</div>
+      <ul>
+        <li><a href="#services">Landing Page</a></li>
+        <li><a href="#services">Toko Online</a></li>
+        <li><a href="#services">Company Profile</a></li>
+        <li><a href="#services">Aplikasi Web</a></li>
+        <li><a href="#services">Dashboard Admin</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Perusahaan</div>
+      <ul>
+        <li><a href="#hero">Tentang Kami</a></li>
+        <li><a href="#portfolio">Portofolio</a></li>
+        <li><a href="#testimonials">Testimoni</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contact">Karir</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Kontak</div>
+      <ul>
+        <li><a href="https://wa.me/6281957233463">WhatsApp</a></li>
+        <li><a href="mailto:hello@webcraft.id">Email</a></li>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">LinkedIn</a></li>
+        <li><a href="#">Behance</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 JalazWebcraft. Semua hak cipta dilindungi.</div>
+    <div class="footer-socials">
+      <a href="#" class="social-btn">📸</a>
+      <a href="#" class="social-btn">💼</a>
+      <a href="#" class="social-btn">🎨</a>
+      <a href="#" class="social-btn">🐦</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ─── CURSOR ───
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cursor.style.left = mx + 'px'; cursor.style.top = my + 'px'; });
+  function animRing() { rx += (mx - rx) * 0.15; ry += (my - ry) * 0.15; ring.style.left = rx + 'px'; ring.style.top = ry + 'px'; requestAnimationFrame(animRing); }
+  animRing();
+  document.querySelectorAll('a, button, .service-card, .portfolio-card, .faq-item').forEach(el => {
+    el.addEventListener('mouseenter', () => { cursor.style.width = '20px'; cursor.style.height = '20px'; ring.style.width = '60px'; ring.style.height = '60px'; });
+    el.addEventListener('mouseleave', () => { cursor.style.width = '12px'; cursor.style.height = '12px'; ring.style.width = '36px'; ring.style.height = '36px'; });
+  });
+
+  // ─── MOBILE NAV ───
+  const hamburger = document.getElementById('hamburger');
+  const mobileNav = document.getElementById('mobileNav');
+  hamburger.addEventListener('click', () => mobileNav.classList.add('open'));
+  document.getElementById('mobileClose').addEventListener('click', () => mobileNav.classList.remove('open'));
+  function closeMobile() { mobileNav.classList.remove('open'); }
+
+  // ─── SCROLL REVEAL ───
+  const revEls = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), 100);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revEls.forEach(el => obs.observe(el));
+
+  // ─── FAQ ACCORDION ───
+  document.querySelectorAll('.faq-item').forEach(item => {
+    item.querySelector('.faq-q').addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+
+  // ─── NAV SCROLL ───
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    nav.style.padding = window.scrollY > 50 ? '1rem 5%' : '1.4rem 5%';
+  });
+
+  // ─── CONTACT FORM ───
+  document.getElementById('contactForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const toast = document.getElementById('toast');
+    toast.classList.add('show');
+    this.reset();
+    setTimeout(() => toast.classList.remove('show'), 4000);
+  });
+
+  // ─── MARQUEE CLONE ───
+  const track = document.getElementById('marqueeTrack');
+  track.innerHTML += track.innerHTML;
+</script>
+</body>
+</html>
